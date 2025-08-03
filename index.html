@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>रक्षाबंधन की शुभकामनाएँ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        /* पेज की बेसिक स्टाइलिंग */
+        body {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://www.creativevivid.com/wp-content/uploads/2017/03/Traditional-Indian-Patterns-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* कंटेंट पर ओवरले */
+        .overlay {
+            background: rgba(255, 239, 213, 0.85);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* मुख्य कंटेंट का कंटेनर */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            max-width: 550px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid #d87c3c;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* शुभकामना संदेश */
+        #greetingMessage {
+            font-size: 2.4em;
+            font-weight: bold;
+            color: #c95d2b;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            animation: fadeInZoom 2s ease-in-out;
+            margin-top: 20px; /* ऊपरी विज्ञापन और शीर्षक के बीच जगह */
+        }
+        
+        #greetingMessage small {
+            font-size: 0.7em;
+            display: block;
+            margin-top: 15px;
+            color: #444;
+            font-weight: normal;
+        }
+
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* GIF इमेज */
+        .rakhi-gif {
+            max-width: 80%;
+            height: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 3px solid #fce5d4;
+        }
+
+        /* इनपुट एरिया */
+        .input-area { margin-top: 30px; }
+        .input-area p { font-size: 1.2em; color: #555; }
+        #nameInput {
+            padding: 12px;
+            font-size: 1em;
+            width: calc(100% - 30px);
+            font-family: 'Tiro Devanagari Hindi', serif;
+            border: 2px solid #f5b08c;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        #shareButton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 25px;
+            font-size: 1.1em;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            color: white;
+            background-color: #25D366; /* WhatsApp का हरा रंग */
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.5); /* हरी परछाई */
+            gap: 10px;
+        }
+
+        #shareButton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(37, 211, 102, 0.7); /* होवर पर गहरी हरी परछाई */
+        }
+        
+        #shareButton svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        #linkContainer {
+            margin-top: 20px;
+            display: none; 
+        }
+        #shareableLink {
+            width: 90%;
+            padding: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            border: 1px dashed #d87c3c;
+            background-color: #fff5ee;
+            color: #c95d2b;
+            border-radius: 5px;
+        }
+        #fireworks-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks-canvas"></canvas>
+    
+    <div class="overlay">
+        <div class="container">
+
+            <!-- === ऊपरी विज्ञापन कोड यहाँ जोड़ा गया है (सुधार के साथ) === -->
+            <div>
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : 'c79edfce3f16c1fa85e4a0603d946693',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="//www.highperformanceformat.com/c79edfce3f16c1fa85e4a0603d946693/invoke.js"></script>
+            </div>
+            <!-- === ऊपरी विज्ञापन कोड समाप्त === -->
+
+            <h1 id="greetingMessage">रक्षाबंधन की हार्दिक शुभकामनाएँ!</h1>
+
+            <img src="laxmi.gif" alt="Rakhi Animation" class="rakhi-gif">
+
+            <div class="input-area">
+                <p>इस शुभकामना को अपने नाम से भेजने के लिए, नीचे अपना नाम लिखें।</p>
+                <input type="text" id="nameInput" placeholder="अपना नाम यहाँ लिखें...">
+                
+                <button id="shareButton">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.6C8.75 21.42 10.36 21.88 12.04 21.88C17.5 21.88 21.95 17.43 21.95 11.97C21.95 6.51 17.5 2 12.04 2M12.04 3.67C16.56 3.67 20.28 7.39 20.28 11.97C20.28 16.54 16.56 20.27 12.04 20.27C10.53 20.27 9.09 19.87 7.85 19.13L7.4 18.86L4.27 19.75L5.18 16.7L4.89 16.23C4.08 14.93 3.64 13.43 3.64 11.91C3.64 7.39 7.36 3.67 12.04 3.67M16.55 14.48C16.31 14.21 15.26 13.7 15.05 13.62C14.83 13.54 14.67 13.5 14.52 13.74C14.36 13.98 13.84 14.6 13.68 14.76C13.52 14.92 13.36 14.96 13.11 14.84C12.86 14.72 12.06 14.44 11.11 13.59C10.36 12.92 9.89 12.13 9.77 11.89C9.65 11.65 9.76 11.53 9.88 11.41C9.99 11.3 10.12 11.12 10.26 10.96C10.4 10.8 10.45 10.68 10.53 10.52C10.61 10.36 10.57 10.22 10.5 10.1C10.42 9.98 9.97 8.83 9.79 8.39C9.61 7.95 9.42 8.01 9.29 8.01C9.17 8.01 9.01 8.01 8.85 8.01C8.69 8.01 8.41 8.09 8.17 8.33C7.93 8.57 7.31 9.14 7.31 10.26C7.31 11.38 8.19 12.45 8.31 12.59C8.43 12.73 9.97 15.09 12.32 16.02C14.67 16.95 14.67 16.63 15.14 16.59C15.61 16.55 16.55 16.02 16.75 15.45C16.95 14.88 16.95 14.38 16.87 14.26C16.79 14.14 16.79 14.76 16.55 14.48Z"></path>
+                    </svg>
+                    <span>शेयर करें</span>
+                </button>
+
+                <!-- === निचला विज्ञापन कोड === -->
+                <div style="margin-top: 25px;">
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '7e58adbfea58ca058b5b0ddc14096e6a',
+                            'format' : 'iframe',
+                            'height' : 60,
+                            'width' : 468,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.highperformanceformat.com/7e58adbfea58ca058b5b0ddc14096e6a/invoke.js"></script>
+                </div>
+                <!-- === निचला विज्ञापन कोड समाप्त === -->
+
+            </div>
+
+            <div id="linkContainer">
+                <p>इस लिंक को कॉपी करें और अपने प्रियजनों को भेजें:</p>
+                <input type="text" id="shareableLink" readonly>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- जावास्क्रिप्ट में कोई बदलाव नहीं ---
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let fireworks = [];
+        class Particle { constructor(x, y, color) { this.x = x; this.y = y; this.color = color; this.size = Math.random() * 2 + 1; this.speedX = Math.random() * 4 - 2; this.speedY = Math.random() * 4 - 2; this.life = 100; } update() { this.x += this.speedX; this.y += this.speedY; if (this.life > 0) this.life -= 1.5; } draw() { ctx.globalAlpha = this.life / 100; ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; } }
+        class Firework { constructor() { this.x = Math.random() * canvas.width; this.y = canvas.height; this.targetY = Math.random() * (canvas.height / 2); this.color = `hsl(${Math.random() * 360}, 100%, 70%)`; this.particles = []; this.exploded = false; } update() { if (!this.exploded) { this.y -= 7; if (this.y < this.targetY) { this.exploded = true; for (let i = 0; i < 120; i++) { this.particles.push(new Particle(this.x, this.y, this.color)); } } } else { for (let i = this.particles.length - 1; i >= 0; i--) { this.particles[i].update(); if (this.particles[i].life <= 0) this.particles.splice(i, 1); } } } draw() { if (!this.exploded) { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, 3, 0, Math.PI * 2); ctx.fill(); } else { this.particles.forEach(p => p.draw()); } } }
+        let animationFrameId; function animate() { ctx.fillStyle = 'rgba(255, 239, 213, 0.1)'; ctx.fillRect(0, 0, canvas.width, canvas.height); if (Math.random() < 0.05) fireworks.push(new Firework()); for (let i = fireworks.length - 1; i >= 0; i--) { fireworks[i].update(); fireworks[i].draw(); if (fireworks[i].exploded && fireworks[i].particles.length === 0) fireworks.splice(i, 1); } animationFrameId = requestAnimationFrame(animate); } function stopAnimation() { if(animationFrameId) cancelAnimationFrame(animationFrameId); ctx.clearRect(0, 0, canvas.width, canvas.height); fireworks = []; }
+        
+        function initializePage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+            const greetingElement = document.getElementById('greetingMessage');
+            if (senderName) {
+                const cleanName = decodeURIComponent(senderName.replace(/\+/g, ' '));
+                greetingElement.innerHTML = `रक्षाबंधन की हार्दिक शुभकामनाएँ<br><small>${cleanName} की तरफ से</small>`;
+                animate();
+            } else {
+                greetingElement.innerHTML = `रक्षाबंधन की हार्दिक शुभकामनाएँ!`;
+                stopAnimation();
+            }
+            document.getElementById('shareButton').addEventListener('click', async function() {
+                const nameInput = document.getElementById('nameInput');
+                const yourName = nameInput.value.trim();
+                if (yourName === '') {
+                    alert('कृपया अपना नाम दर्ज करें!');
+                    return;
+                }
+                const baseUrl = window.location.origin + window.location.pathname;
+                const newUrl = `${baseUrl}?name=${encodeURIComponent(yourName)}`;
+                const shareData = {
+                    title: 'रक्षाबंधन की शुभकामनाएँ',
+                    text: `${yourName} ने आपके लिए एक विशेष शुभकामना भेजी है:`,
+                    url: newUrl,
+                };
+                if (navigator.share) {
+                    try { await navigator.share(shareData); } catch (err) { console.log("User cancelled the share action."); }
+                } else {
+                    const linkContainer = document.getElementById('linkContainer');
+                    const shareableLinkInput = document.getElementById('shareableLink');
+                    shareableLinkInput.value = newUrl;
+                    linkContainer.style.display = 'block';
+                    shareableLinkInput.select();
+                    alert('आपका ब्राउज़र ऑटो-शेयरिंग सपोर्ट नहीं करता। कृपया लिंक को कॉपी करके शेयर करें।');
+                }
+            });
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        
+        window.onload = initializePage;
+    </script>
+</body>
+</html>
